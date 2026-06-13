@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Для найособливішої ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f051d 0%, #291147 100%);
+            overflow: hidden;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            position: relative;
+            cursor: pointer;
+        }
+
+        /* Ефект матового скла для картки */
+        .card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 40px 30px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 85%;
+            width: 420px;
+            z-index: 10;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 
+                        0 0 40px rgba(255, 77, 109, 0.1);
+            transform: translateY(20px);
+            opacity: 0;
+            animation: fadeIn 1.5s ease-out forwards;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 77, 109, 0.6);
+        }
+
+        p {
+            color: #f0e6ff;
+            font-size: 1.15rem;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .sub-text {
+            font-size: 0.95rem;
+            color: #ffb3c1;
+            font-style: italic;
+            margin-top: 25px;
+            opacity: 0.8;
+        }
+
+        /* Стилі для сердечок */
+        .heart {
+            position: absolute;
+            pointer-events: none;
+            z-index: 1;
+            will-change: transform, opacity;
+            animation: floatUp 4s linear forwards;
+        }
+
+        /* Анімації */
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(105vh) translateX(0) scale(0.5) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(var(--side-move)) scale(var(--scale)) rotate(var(--rotation));
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <h1>Для тебе... ❤️</h1>
+        <div id="romance-text">
+            <p>Просто хочу нагадати, що ти неймовірна. Твоя посмішка робить будь-який день кращим, а твій голос — найтеплішим місцем у світі.</p>
+            <p>Дякую, що ти є в моєму житті. Кожна мить з тобою — особлива. ✨</p>
+        </div>
+        <p class="sub-text">(тицьни в будь-яке місце на екрані)</p>
+    </div>
+
+    <script>
+        // SVG код красивого серця
+        const heartSVG = `<svg viewBox="0 0 32 32" width="100%" height="100%" fill="#ff4d6d" style="filter: drop-shadow(0 0 8px rgba(255,77,109,0.6));"><path d="M16 28.5S2 17.5 2 10.5A7.5 7.5 0 0 1 16 6a7.5 7.5 0 0 1 14 4.5c0 7-14 18-14 18z"/></svg>`;
+
+        function createHeart(x = null, y = null, isClick = false) {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = heartSVG;
+
+            // Випадкові параметри для індивідуальності кожного серця
+            const size = isClick ? Math.random() * 20 + 15 : Math.random() * 25 + 10;
+            const sideMove = (Math.random() - 0.5) * 200; 
+            const rotation = (Math.random() - 0.5) * 360;
+            const scale = Math.random() * 0.6 + 0.7;
+
+            heart.style.width = `${size}px`;
+            heart.style.height = `${size}px`;
+            heart.style.setProperty('--side-move', `${sideMove}px`);
+            heart.style.setProperty('--rotation', `${rotation}deg`);
+            heart.style.setProperty('--scale', scale);
+
+            if (isClick && x !== null && y !== null) {
+                // Якщо клікнули, серце з'являється в місці кліку і летить вгору швидше
+                heart.style.left = `${x - size/2}px`;
+                heart.style.top = `${y - size/2}px`;
+                heart.style.animation = `floatUp ${Math.random() * 1.5 + 1.5}s cubic-bezier(0.25, 1, 0.5, 1) forwards`;
+                // Коригуємо анімацію для кліку, щоб летіло з поточного місця вгору
+                heart.style.transform = 'translateY(0)';
+                heart.animate([
+                    { transform: `translate(0, 0) scale(0.5) rotate(0deg)`, opacity: 1 },
+                    { transform: `translate(${sideMove}px, -${window.innerHeight}px) scale(${scale}) rotate(${rotation}deg)`, opacity: 0 }
+                ], {
+                    duration: Math.random() * 1500 + 1500,
+                    easing: 'ease-out',
+                    fill: 'forwards'
+                });
+            } else {
+                // Автоматичні серця знизу екрану
+                heart.style.left = `${Math.random() * 100}vw`;
+                heart.style.bottom = `-50px`;
+                heart.style.animationDuration = `${Math.random() * 2 + 3}s`;
+            }
+
+            document.body.appendChild(heart);
+
+            // Видаляємо елемент після завершення анімації
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        // Автоматична генерація сердець фоном
+        setInterval(() => {
+            createHeart();
+        }, 400);
+
+        // Ефект вибуху сердець при кліку/тапі
+        window.addEventListener('click', (e) => {
+            // Створюємо пачку сердець в точці кліку
+            const heartCount = Math.random() * 5 + 6;
+            for(let i = 0; i < heartCount; i++) {
+                createHeart(e.clientX, e.clientY, true);
+            }
+        });
+
+        window.addEventListener('touchstart', (e) => {
+            const touch = e.touches[0];
+            const heartCount = Math.random() * 5 + 6;
+            for(let i = 0; i < heartCount; i++) {
+                createHeart(touch.clientX, touch.clientY, true);
+            }
+        });
+    </script>
+</body>
+</html>
